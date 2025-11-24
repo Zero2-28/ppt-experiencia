@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Implementación Sistema Automatizado - Presentación</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#f7f8fb;
+    --card:#ffffff;
+    --muted:#6b7280;
+    --accent:#2563eb; /* azul */
+    --accent-soft:#e6f0ff;
+    --radius:18px;
+    --shadow: 0 10px 38px rgba(12,18,28,0.06);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+    color:#071029;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:20px;
+  }
+
+  /* App layout */
+  .app{
+    max-width:1200px;
+    margin:0 auto;
+    height: calc(100vh - 40px);
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  /* Topbar */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .brand{
+    display:flex;
+    gap:14px;
+    align-items:center;
+  }
+  .logo-sm{
+    width:56px;height:56px;border-radius:12px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,#eef6ff,#eef4ff);
+    border:1px solid rgba(37,99,235,0.06);
+    box-shadow: var(--shadow);
+  }
+  .brand .title{font-size:1rem;margin:0;font-weight:700;color:#072044}
+  .brand .sub{font-size:0.85rem;color:var(--muted);margin:0}
+
+  .controls{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .btn{
+    border:0;
+    background:var(--card);
+    padding:10px 14px;
+    border-radius:12px;
+    box-shadow: var(--shadow);
+    cursor:pointer;
+    font-weight:600;
+    color:#072044;
+  }
+  .btn:disabled{opacity:.45; cursor:default}
+  .progress-wrap{
+    height:12px;
+    background:var(--accent-soft);
+    border-radius:999px;
+    overflow:hidden;
+    width:280px;
+    border:1px solid rgba(37,99,235,0.06);
+  }
+  .progress{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--accent),#8b5cf6);
+    transition:width .35s ease;
+  }
+
+  /* Slides area */
+  .slides-area{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .slide{
+    width:100%;
+    max-width:1120px;
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:36px;
+    box-shadow: var(--shadow);
+    border:1px solid rgba(12,18,28,0.04);
+    display:none;
+    height:100%;
+    overflow:auto;
+  }
+  .slide.active{display:block}
+  .section-title {
+    font-size: 2em;
+    font-weight: 600;
+    color: #0056b3;
+    margin-top: 35px;
+}
+
+.section-text {
+    font-size: 1.45em;
+    line-height: 1.45em;
+    margin-top: 10px;
+    color: #1a1a1a;
+}
+
+.section-block {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 6px solid #007aff;
+    margin-top: 25px;
+}
+.section-title {
+    font-size: 1.6em;
+    font-weight: 600;
+    color: #0056b3;
+    margin-top: 25px;
+}
+
+.section-text {
+    font-size: 1.15em;
+    line-height: 1.4em;
+    margin-top: 8px;
+    color: #1a1a1a;
+}
+
+.section-block {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 12px;
+    border-left: 5px solid #007aff;
+    margin-top: 18px;
+}
+
+  /* Slide header */
+  .slide-header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:8px;
+  }
+  .cover{
+    text-align:center;
+    padding-top:6px;
+  }
+  .item-icon {
+    width: 65px;
+    height: auto;
+  }
+  .logo-large{
+    width:210px;
+    height:auto;
+    margin:0 auto 18px;
+    display:block;
+  }
+  .cover-title{font-size:36px;font-weight:800;color:#05204a;margin:8px 0}
+  .cover-sub{font-size:18px;color:var(--muted);margin:0}
+  .objectives-table {
+    width: 100%;
+    font-size: 1.05em;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+.objectives-table th {
+    background: #007aff;
+    color: #ffffff;
+    padding: 14px;
+    font-size: 1.05em;
+    text-align: center;
+}
+
+.objectives-table td {
+    background: #ffffff;
+    padding: 18px;
+    line-height: 1.35em;
+    border: 1px solid #d6dbe3;
+}
+  /* Titles and subsections */
+  .title{
+    font-size:28px;font-weight:800;color:#05204a;margin:0 0 8px 0;
+  }
+  .subtitle{color:var(--muted);margin:0 0 14px 0;font-size:1rem}
+
+  /* Big sticker emoji style */
+  .sticker{
+    font-size:44px;
+    width:72px;height:72px;border-radius:14px;
+    display:grid;place-items:center;
+    background:var(--accent-soft);
+    color:var(--accent);
+    flex:0 0 72px;
+    border:1px solid rgba(37,99,235,0.06);
+  }
+  .matrix-table {
+    width: 100%;
+    font-size: 1.25em;
+    border-collapse: collapse;
+    margin-top: 30px;
+}
+
+.matrix-table th {
+    background: #007aff;
+    color: white;
+    padding: 18px;
+    font-size: 1.2em;
+    text-align: center;
+}
+
+.matrix-table td {
+    background: #ffffff;
+    padding: 22px;
+    line-height: 1.45em;
+    border: 1px solid #d6dbe3;
+}
+
+  /* Lists with larger text */
+  .list-vertical{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    margin-top:18px;
+  }
+  .list-row{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    padding:18px;
+    background:#ffffff;
+    border-radius:12px;
+    border:1px solid rgba(12,18,28,0.04);
+    box-shadow: 0 6px 20px rgba(12,18,28,0.03);
+    font-size:18px;
+    line-height:1.35;
+  }
+
+  /* grid cards */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+    margin-top:14px;
+  }
+  .card{
+    padding:16px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);
+    border:1px solid rgba(12,18,28,0.04);
+  }
+  .card h3{margin:0;font-size:1.05rem;color:#05204a}
+  .muted{color:var(--muted);font-size:0.95rem}
+
+  /* tables */
+  .table-card{margin-top:12px;border-radius:12px;overflow:auto;border:1px solid rgba(12,18,28,0.04);background:#fff;padding:12px}
+  table{width:100%;border-collapse:collapse;font-size:0.95rem}
+  thead th{text-align:left;padding:12px;background:linear-gradient(180deg,#f1f8ff,#eef6ff);color:#062b56;font-weight:700;border-bottom:1px solid rgba(12,18,28,0.06)}
+  tbody td{padding:12px;border-bottom:1px solid rgba(12,18,28,0.04);color:#071029;vertical-align:top}
+
+  /* footer inside slide */
+  .slide-footer{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+
+  /* responsive */
+  @media (max-width:900px){
+    .cover-title{font-size:26px}
+    .title{font-size:22px}
+    .sticker{font-size:36px;width:60px;height:60px}
+    .list-row{font-size:16px;padding:14px}
+  }
+</style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="brand">
+        <img src="logo_elp.png" class="item-icon">
+        <div>
+          <div class="title">Implementación Sistema Académico</div>
+          <div class="sub">Proyecto productivo — Ayacucho</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="progress-wrap" title="Progreso">
+            <div id="progress" class="progress"></div>
+          </div>
+          <div style="font-size:0.95rem;color:var(--muted)" id="counter">1 / 33</div>
+        </div>
+
+        <button class="btn" id="btnPrev" onclick="changeSlide(-1)">← Anterior</button>
+        <button class="btn" id="btnNext" onclick="changeSlide(1)">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Slides area -->
+    <div class="slides-area">
+
+      <!-- SLIDE 1: PORTADA (logo_elp.png ONLY HERE) -->
+      <section class="slide active" data-index="1">
+        <div class="cover">
+          <img src="logo_elp.png" alt="Logo" class="logo-large">
+          <div class="cover-sub">Escuela de Educación Superior Privada La Pontificia</div>
+          <div class="cover-title">Implementación de un Sistema Automatizado de Control Académico</div>
+          <div class="cover-sub">Proyecto Productivo</div>
+          <div class="cover-sub">· Tenorio Bautista Denny David</div>
+          <div class="cover-sub">· Yanami Ayala Miguel Ángel</div>
+          <div class="cover-sub">Huamanga · Diciembre 2025</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: INTRO -->
+      <!-- ✅ DIAPOSITIVA: INTRODUCCIÓN -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="slide-title">Introducción</h1>
+
+        <div class="section-block">
+            <h2 class="section-title">📌 Contexto</h2>
+            <p class="section-text">
+                Los colegios de Ayacucho aún dependen de registros manuales de asistencia, lo que genera demoras, errores y poca eficiencia administrativa.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2 class="section-title">🎯 Propósito</h2>
+            <p class="section-text">
+                Implementar un sistema automatizado con carnets digitales y reportes en tiempo real para optimizar la gestión académica.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2 class="section-title">📍 Alcance</h2>
+            <p class="section-text">
+                Incluye análisis, diseño, desarrollo, pruebas, implementación y capacitación del personal docente y administrativo.
+            </p>
+        </div>
+    </div>
+</div>
+
+      <!-- SLIDE 3: CAP I INDEX -->
+      <section class="slide" data-index="3">
+        <div>
+          <div class="title">Capítulo I — Diagnóstico del Problema</div>
+          <div class="subtitle">Ítems incluidos</div>
+          <div class="list-vertical">
+            <div class="list-row"><div class="sticker">📊</div><div><strong>1.1 Diagnóstico Situacional</strong><div class="muted">Descripción breve del contexto actual</div></div></div>
+            <div class="list-row"><div class="sticker">⚠️</div><div><strong>1.2 Problemas Identificados</strong><div class="muted">Principales limitaciones detectadas</div></div></div>
+            <div class="list-row"><div class="sticker">🔍</div><div><strong>1.3 Análisis SEPTE</strong><div class="muted">Social, Económico, Político, Tecnológico, Ecológico</div></div></div>
+            <div class="list-row"><div class="sticker">✅</div><div><strong>1.4 Justificación</strong><div class="muted">Por qué se necesita el proyecto</div></div></div>
+            <div class="list-row"><div class="sticker">💡</div><div><strong>1.5 Oportunidades</strong><div class="muted">Mejoras identificadas</div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Diagnóstico situacional -->
+      <section class="slide" data-index="4">
+        <div>
+          <div class="title">1.1 Diagnóstico Situacional</div>
+          <div class="subtitle">Situación actual en instituciones de Ayacucho</div>
+          <div class="list-vertical" style="margin-top:20px">
+            <div class="list-row"><div class="sticker">📋</div><div>Registro de asistencia mayoritariamente manual (cuadernos y planillas).</div></div>
+            <div class="list-row"><div class="sticker">⏳</div><div>Retrasos y tiempo perdido en los inicios de clase por registros uno a uno.</div></div>
+            <div class="list-row"><div class="sticker">🔗</div><div>Falta de integración entre registros de asistencia y rendimiento.</div></div>
+            <div class="list-row"><div class="sticker">📉</div><div>Dificultad para generar reportes precisos y oportunos.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Problemas Identificados (1.2) con stickers grandes -->
+      <section class="slide" data-index="5">
+        <div>
+          <div class="title">1.2 Problemas Identificados</div>
+          <div class="subtitle">Problemas que afectan la gestión académica</div>
+          <div class="list-vertical" style="margin-top:26px">
+            <div class="list-row">
+              <div class="sticker">⏱️</div>
+              <div>
+                <strong>Tiempo</strong>
+                <div class="muted">Demoras en registros y actividades por procesos manuales.</div>
+              </div>
+            </div>
+
+            <div class="list-row">
+              <div class="sticker">❌</div>
+              <div>
+                <strong>Errores</strong>
+                <div class="muted">Alto índice de errores humanos en la transcripción de datos.</div>
+              </div>
+            </div>
+
+            <div class="list-row">
+              <div class="sticker">⚙️</div>
+              <div>
+                <strong>Eficiencia</strong>
+                <div class="muted">Baja productividad en tareas administrativas.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Análisis SEPTE index -->
+      <section class="slide" data-index="6">
+        <div>
+          <div class="title">1.3 Análisis SEPTE</div>
+          <div class="subtitle">Resumen de aspectos relevantes</div>
+          <div class="grid" style="margin-top:18px">
+            <div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="sticker">👥</div><div><h3>Social</h3><p class="muted">Comunidad comprometida, acceso limitado a tecnología en zonas rurales.</p></div></div></div>
+            <div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="sticker">💰</div><div><h3>Económico</h3><p class="muted">Restricciones presupuestarias; inversión costo-efectiva a mediano plazo.</p></div></div></div>
+            <div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="sticker">🏛️</div><div><h3>Político</h3><p class="muted">Alineamiento con políticas de transformación digital del MINEDU.</p></div></div></div>
+            <div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="sticker">💻</div><div><h3>Tecnológico</h3><p class="muted">RFID/QR, nube y conectividad en colegios urbanos.</p></div></div></div>
+            <div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="sticker">🌱</div><div><h3>Ecológico</h3><p class="muted">Reducción del uso de papel y prácticas sostenibles.</p></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Aspecto Social -->
+      <section class="slide" data-index="7">
+        <div>
+          <div class="title">Aspecto Social</div>
+          <div class="subtitle">Efectos esperados en la comunidad</div>
+          <div class="list-vertical" style="margin-top:18px">
+            <div class="list-row"><div class="sticker">👥</div><div>Fortalece puntualidad y responsabilidad.</div></div>
+            <div class="list-row"><div class="sticker">📣</div><div>Mayor transparencia con padres y docentes.</div></div>
+            <div class="list-row"><div class="sticker">🌐</div><div>Impulsa competencias digitales entre docentes y estudiantes.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Aspecto económico -->
+      <section class="slide" data-index="8">
+        <div>
+          <div class="title">Aspecto Económico</div>
+          <div class="subtitle">Ahorros y retorno</div>
+          <div class="list-vertical" style="margin-top:18px">
+            <div class="list-row"><div class="sticker">💸</div><div>Ahorro en papel y tiempo administrativo.</div></div>
+            <div class="list-row"><div class="sticker">📈</div><div>Retorno de inversión a mediano plazo.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Aspecto político -->
+      <section class="slide" data-index="9">
+        <div>
+          <div class="title">Aspecto Político</div>
+          <div class="subtitle">Normativa y respaldo</div>
+          <div class="list-vertical" style="margin-top:18px">
+            <div class="list-row"><div class="sticker">🏛️</div><div>Cumple con políticas nacionales de digitalización educativa.</div></div>
+            <div class="list-row"><div class="sticker">📜</div><div>Respaldo institucional para implementación.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Aspecto tecnologico -->
+      <section class="slide" data-index="10">
+        <div>
+          <div class="title">Aspecto Tecnológico</div>
+          <div class="subtitle">Tecnologías a implementar</div>
+          <div class="list-vertical" style="margin-top:18px">
+            <div class="list-row"><div class="sticker">💻</div><div>Arquitectura: API, base de datos, portal web y lector RFID/QR.</div></div>
+            <div class="list-row"><div class="sticker">🔐</div><div>Seguridad: cifrado, autenticación y respaldos periódicos.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Aspecto ecologico -->
+      <section class="slide" data-index="11">
+        <div>
+          <div class="title">Aspecto Ecológico</div>
+          <div class="subtitle">Impacto ambiental</div>
+          <div class="list-vertical" style="margin-top:18px">
+            <div class="list-row"><div class="sticker">🌱</div><div>Reducción significativa del uso de papel.</div></div>
+            <div class="list-row"><div class="sticker">♻️</div><div>Mejores prácticas de almacenamiento digital y archivo.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Justificación -->
+      <!-- ✅ DIAPOSITIVA: 1.4 JUSTIFICACIÓN DEL PROYECTO -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="slide-title">1.4 Justificación del Proyecto</h1>
+
+        <div class="section-block">
+            <h2 class="section-title">✅ Eficiencia</h2>
+            <p class="section-text">
+                Optimiza el tiempo y reduce errores derivados de procesos manuales.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2 class="section-title">✅ Gestión</h2>
+            <p class="section-text">
+                Facilita una mejor toma de decisiones al contar con datos precisos y actualizados.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2 class="section-title">✅ Sostenibilidad</h2>
+            <p class="section-text">
+                Reduce el uso de papel y recursos físicos, fomentando prácticas más responsables.
+            </p>
+        </div>
+
+    </div>
+</div>
+      <!-- SLIDE 13: Oportunidades -->
+      <section class="slide" data-index="13">
+        <div>
+          <div class="title">1.5 Oportunidades de Mejora</div>
+          <div class="subtitle">Posibles mejoras y beneficios</div>
+          <div class="list-vertical" style="margin-top:18px">
+            <div class="list-row"><div class="sticker">⚙️</div><div>Automatización de procesos repetitivos.</div></div>
+            <div class="list-row"><div class="sticker">📚</div><div>Centralización de información académica.</div></div>
+            <div class="list-row"><div class="sticker">🔎</div><div>Análisis de datos para decisiones académicas.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: CAP II index -->
+      <section class="slide" data-index="14">
+        <div>
+          <div class="title">Capítulo II — Descripción General del Proyecto</div>
+          <div class="subtitle">Componentes y objetivos</div>
+          <div class="list-vertical" style="margin-top:14px">
+            <div class="list-row"><div class="sticker">🧭</div><div>2.1 Matriz de consistencia</div></div>
+            <div class="list-row"><div class="sticker">🎯</div><div>2.2 Objetivos</div></div>
+            <div class="list-row"><div class="sticker">📊</div><div>2.3 Benchmarking</div></div>
+            <div class="list-row"><div class="sticker">🗂️</div><div>2.4 EDT</div></div>
+            <div class="list-row"><div class="sticker">👥</div><div>2.5 Beneficiarios</div></div>
+            <div class="list-row"><div class="sticker">✨</div><div>2.6 Resultados esperados</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 15: Matriz de consistencia (tabla 1) -->
+      <!-- ✅ DIAPOSITIVA: 2.1 MATRIZ DE CONSISTENCIA DEL PROYECTO -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="slide-title">2.1 Matriz de Consistencia del Proyecto</h1>
+
+        <table class="matrix-table">
+            <tr>
+                <th>Nombre del Proyecto</th>
+                <th>Objetivo Principal</th>
+                <th>Alcance del Proyecto</th>
+            </tr>
+            <tr>
+                <td>
+                    Implementación de un sistema automatizado y digital de control académico y su efecto en la gestión de asistencia y rendimiento estudiantil en una institución educativa de Ayacucho.
+                </td>
+                <td>
+                    Desarrollar e implementar un sistema automatizado de control académico que registre la asistencia mediante carnets digitales y genere reportes en tiempo real para optimizar la gestión institucional.
+                </td>
+                <td>
+                    Incluye análisis, diseño, desarrollo, pruebas, implementación, capacitación del personal, integración con base de datos académicos y generación de informes estadísticos.
+                </td>
+            </tr>
+        </table>
+
+    </div>
+</div>
+
+
+      <!-- SLIDE 16: Objetivos (tabla 2) -->
+      <!-- ✅ DIAPOSITIVA: 2.2 OBJETIVOS GENERALES Y ESPECÍFICOS -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="slide-title">2.2 Objetivos Generales y Específicos</h1>
+
+        <table class="objectives-table">
+            <tr>
+                <th>Objetivo</th>
+                <th>Indicador de Medición (Método)</th>
+            </tr>
+
+            <tr>
+                <td>
+                    <strong>Objetivo General:</strong> Implementar un sistema automatizado de control académico que permita registrar y gestionar la asistencia estudiantil de manera eficiente, precisa y digital.
+                </td>
+                <td>
+                    <strong>Indicador:</strong> Nivel de automatización del registro.<br>
+                    <strong>Método:</strong> (Registros automáticos / Total de registros) × 100
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <strong>Objetivo Específico 1:</strong> Diseñar una base de datos que centralice la información de asistencia y rendimiento académico.
+                </td>
+                <td>
+                    <strong>Indicador:</strong> Integridad de datos.<br>
+                    <strong>Método:</strong> (Registros sin error / Total de registros) × 100
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <strong>Objetivo Específico 2:</strong> Desarrollar una interfaz digital que genere informes automáticos de asistencia y rendimiento.
+                </td>
+                <td>
+                    <strong>Indicador:</strong> Satisfacción del usuario.<br>
+                    <strong>Método:</strong> (Usuarios satisfechos / Total encuestados) × 100
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <strong>Objetivo Específico 3:</strong> Capacitar al personal docente y administrativo en el uso del sistema automatizado.
+                </td>
+                <td>
+                    <strong>Indicador:</strong> Porcentaje de personal capacitado.<br>
+                    <strong>Método:</strong> (Capacitados / Programados) × 100
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+
+
+      <!-- SLIDE 17: Benchmarking (tabla 3) -->
+     <!-- ✅ DIAPOSITIVA: 2.3 BENCHMARKING DEL PROYECTO -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="slide-title">2.3 Benchmarking del Proyecto</h1>
+
+        <table class="objectives-table">
+            <tr>
+                <th>Criterios / Funcionalidades</th>
+                <th>Proyecto</th>
+                <th>Google Forms + Excel</th>
+                <th>RFID Comercial</th>
+                <th>QR Web</th>
+            </tr>
+
+            <tr>
+                <td><strong>Tipo de registro</strong></td>
+                <td>Automático (carnet/QR)</td>
+                <td>Manual digital</td>
+                <td>RFID</td>
+                <td>QR</td>
+            </tr>
+
+            <tr>
+                <td><strong>Reportes automáticos</strong></td>
+                <td>Sí (por estudiante, fecha)</td>
+                <td>Limitado</td>
+                <td>Sí (limitado)</td>
+                <td>Sí (asistencia y puntualidad)</td>
+            </tr>
+
+            <tr>
+                <td><strong>Relación asistencia–rendimiento</strong></td>
+                <td>Integrada</td>
+                <td>No</td>
+                <td>No</td>
+                <td>Parcial</td>
+            </tr>
+
+            <tr>
+                <td><strong>Acceso web</strong></td>
+                <td>Sí</td>
+                <td>Sí</td>
+                <td>No</td>
+                <td>Sí</td>
+            </tr>
+
+            <tr>
+                <td><strong>Nivel de personalización</strong></td>
+                <td>Alto</td>
+                <td>Bajo</td>
+                <td>Bajo</td>
+                <td>Medio</td>
+            </tr>
+
+            <tr>
+                <td><strong>Costos de implementación</strong></td>
+                <td>Moderado</td>
+                <td>Bajo</td>
+                <td>Alto</td>
+                <td>Medio</td>
+            </tr>
+
+            <tr>
+                <td><strong>Mantenimiento</strong></td>
+                <td>Bajo</td>
+                <td>Nulo</td>
+                <td>Alto</td>
+                <td>Medio</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+      <!-- SLIDE 18: EDT (tabla 4) -->
+     <!-- ✅ DIAPOSITIVA: 2.4 EDT -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="slide-title">2.4 Esquema de Desglose de Trabajo (EDT)</h1>
+
+        <table class="objectives-table">
+            <tr>
+                <th>Fase</th>
+                <th>Actividades principales</th>
+                <th>Entregables</th>
+            </tr>
+
+            <tr>
+                <td>Fase 1</td>
+                <td>Reuniones, análisis de procesos, identificación de necesidades.</td>
+                <td>Documento de requerimientos, diagrama de procesos.</td>
+            </tr>
+
+            <tr>
+                <td>Fase 2</td>
+                <td>Diseño de BD, UML, prototipo UI.</td>
+                <td>Diagramas, modelo BD, prototipo.</td>
+            </tr>
+
+            <tr>
+                <td>Fase 3</td>
+                <td>Codificación de módulos (asistencia, usuarios, reportes).</td>
+                <td>Versión funcional, manual técnico.</td>
+            </tr>
+
+            <tr>
+                <td>Fase 4</td>
+                <td>Pruebas unitarias, integración y aceptación.</td>
+                <td>Informe de pruebas, sistema validado.</td>
+            </tr>
+
+            <tr>
+                <td>Fase 5</td>
+                <td>Capacitación e instalación piloto.</td>
+                <td>Manual de usuario, registro de capacitación.</td>
+            </tr>
+
+            <tr>
+                <td>Fase 6</td>
+                <td>Evaluación y lecciones aprendidas.</td>
+                <td>Informe final.</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+
+      <!-- SLIDE 19: Beneficiarios (tabla 5) -->
+      <!-- ✅ DIAPOSITIVA: 2.5 BENEFICIARIOS -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="slide-title">2.5 Beneficiarios Directos e Indirectos</h1>
+
+        <table class="objectives-table">
+            <tr>
+                <th>Tipo</th>
+                <th>Beneficiario</th>
+                <th>Beneficio</th>
+            </tr>
+
+            <tr>
+                <td>Directo</td>
+                <td>Estudiantes</td>
+                <td>Registro preciso; transparencia; reducción de errores.</td>
+            </tr>
+
+            <tr>
+                <td>Directo</td>
+                <td>Docentes</td>
+                <td>Generación de reportes en tiempo real.</td>
+            </tr>
+
+            <tr>
+                <td>Directo</td>
+                <td>Personal administrativo</td>
+                <td>Reducción de carga laboral; eficiencia.</td>
+            </tr>
+
+            <tr>
+                <td>Directo</td>
+                <td>Dirección del colegio</td>
+                <td>Reportes confiables para decisiones.</td>
+            </tr>
+
+            <tr>
+                <td>Indirecto</td>
+                <td>Padres</td>
+                <td>Acceso a información sobre asistencia y puntualidad.</td>
+            </tr>
+
+            <tr>
+                <td>Indirecto</td>
+                <td>Comunidad</td>
+                <td>Fomento de innovación y replicabilidad.</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+      <!-- SLIDE 20: Resultados esperados -->
+      <!-- ✅ DIAPOSITIVA: 2.6 RESULTADOS ESPERADOS -->
+<!-- ✅ DIAPOSITIVA: 2.6 RESULTADOS ESPERADOS (Versión Mejorada) -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="section-title">2.6 Resultados Esperados</h1>
+
+        <div class="list-container" style="font-size: 1.6rem; line-height: 1.6;">
+            <div class="list-item" style="margin-bottom: 25px;">
+                ✅ <strong>Sistema funcional</strong><br>
+                Registro y reportes en tiempo real.
+            </div>
+
+            <div class="list-item" style="margin-bottom: 25px;">
+                🔐 <strong>Base de datos segura</strong><br>
+                Información centralizada y protegida.
+            </div>
+
+            <div class="list-item">
+                🎓 <strong>Capacitación completa</strong><br>
+                Personal preparado para operar el sistema.
+            </div>
+        </div>
+    </div>
+</div>
+
+      <!-- SLIDE 21: CAP III index -->
+      <section class="slide" data-index="21">
+        <div>
+          <div class="title">Capítulo III — Desarrollo del Proyecto</div>
+          <div class="subtitle">Plan de trabajo y finanzas</div>
+          <div class="list-vertical" style="margin-top:12px">
+            <div class="list-row"><div class="sticker">📅</div><div>3.1 Calendario de actividades</div></div>
+            <div class="list-row"><div class="sticker">⚙️</div><div>3.2 Desarrollo técnico</div></div>
+            <div class="list-row"><div class="sticker">💼</div><div>3.3 Análisis financiero</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 22: Calendario (tabla 6) -->
+      <!-- ✅ DIAPOSITIVA: 3.1 CALENDARIO -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="slide-title">3.1 Calendario de Actividades</h1>
+
+        <table class="objectives-table">
+            <tr>
+                <th>Fase</th>
+                <th>Actividad</th>
+                <th>Descripción</th>
+                <th>Duración (semanas)</th>
+                <th>Responsable</th>
+            </tr>
+
+            <tr><td>Inicio</td><td>Análisis situacional</td><td>Recolección de info sobre proceso manual.</td><td>1</td><td>Equipo</td></tr>
+            <tr><td>Inicio</td><td>Definición de requerimientos</td><td>Identificación de requisitos funcionales y no funcionales.</td><td>1</td><td>Equipo</td></tr>
+            <tr><td>Planificación</td><td>Diseño arquitectura</td><td>Diseño del sistema (hardware, software, BD).</td><td>2</td><td>Equipo</td></tr>
+            <tr><td>Ejecución</td><td>Desarrollo</td><td>Codificación y pruebas iniciales.</td><td>5</td><td>Equipo</td></tr>
+            <tr><td>Pruebas</td><td>Validación</td><td>Pruebas unitarias e integración.</td><td>1</td><td>Equipo</td></tr>
+            <tr><td>Implementación</td><td>Capacitación</td><td>Entrenamiento al personal.</td><td>2</td><td>Equipo</td></tr>
+            <tr><td>Implementación</td><td>Piloto</td><td>Puesta en marcha en aula de prueba.</td><td>1</td><td>Equipo</td></tr>
+            <tr><td>Cierre</td><td>Evaluación</td><td>Análisis de efectividad.</td><td>1</td><td>Equipo</td></tr>
+        </table>
+    </div>
+</div>
+
+
+      <!-- SLIDE 23: Desarrollo técnico -->
+<!-- ✅ DIAPOSITIVA: 3.2 DESARROLLO TÉCNICO -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="section-title">3.2 Desarrollo Técnico</h1>
+
+        <div class="list-container" style="font-size: 1.6rem; line-height: 1.6;">
+
+            <div class="list-item" style="margin-bottom: 25px;">
+                🏗️ <strong>Arquitectura modular</strong><br>
+                API, base de datos, panel administrativo y lector RFID/QR.
+            </div>
+
+            <div class="list-item" style="margin-bottom: 25px;">
+                🔐 <strong>Seguridad avanzada</strong><br>
+                Autenticación, cifrado, respaldos y control de permisos.
+            </div>
+
+            <div class="list-item">
+                🔗 <strong>Integración eficiente</strong><br>
+                Compatible con sistemas administrativos existentes.
+            </div>
+
+        </div>
+    </div>
+</div>
+
+      <!-- SLIDE 24: FODA -->
+      <!-- ✅ DIAPOSITIVA: ANÁLISIS FODA -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="slide-title">Análisis FODA</h1>
+
+        <table class="objectives-table">
+            <tr>
+                <th>Fortalezas</th>
+                <th>Oportunidades</th>
+                <th>Debilidades</th>
+                <th>Amenazas</th>
+            </tr>
+
+            <tr>
+                <td>Uso de tecnología moderna (RFID/QR); disminución de errores.</td>
+                <td>Interés por modernizar procesos; dispositivos económicos disponibles.</td>
+                <td>Necesidad de capacitación; resistencia al cambio.</td>
+                <td>Dependencia de conectividad y energía; posibles fallas técnicas.</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+
+      <!-- SLIDE 25: Anal financiero - index -->
+      <!-- ✅ DIAPOSITIVA: 3.3 ANÁLISIS FINANCIERO -->
+<!-- ✅ DIAPOSITIVA: 3.3 ANÁLISIS FINANCIERO Y RENTABILIDAD -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="section-title">3.3 Análisis Financiero y Rentabilidad</h1>
+
+        <div class="list-container" style="font-size: 1.6rem; line-height: 1.6;">
+
+            <div class="list-item" style="margin-bottom: 25px;">
+                💰 <strong>Estimación de costos</strong><br>
+                Inversión inicial y gastos operativos del proyecto.
+            </div>
+
+            <div class="list-item" style="margin-bottom: 25px;">
+                📈 <strong>Flujo de caja proyectado</strong><br>
+                Proyección financiera del periodo 2025–2028.
+            </div>
+
+            <div class="list-item">
+                ✅ <strong>Indicadores de rentabilidad</strong><br>
+                VAN, TIR y periodo de recuperación.
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+      <!-- SLIDE 26: Estimacion costos -->
+      <!-- ✅ DIAPOSITIVA: ESTIMACIÓN DE COSTOS -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="slide-title">Estimación de Costos</h1>
+
+        <table class="objectives-table">
+            <tr><th>Concepto</th><th>Monto (S/.)</th><th>Detalle</th></tr>
+            <tr><td>Hardware</td><td>2,500</td><td>Lector, tarjetas, CPU</td></tr>
+            <tr><td>Software</td><td>3,000</td><td>Desarrollo, BD, pruebas</td></tr>
+            <tr><td>Capacitación</td><td>500</td><td>Talleres al personal</td></tr>
+            <tr><td>Mantenimiento anual</td><td>400</td><td>Actualizaciones y soporte</td></tr>
+            <tr><td><strong>Total estimado</strong></td><td><strong>6,400</strong></td><td></td></tr>
+        </table>
+    </div>
+</div>
+
+      <!-- SLIDE 27: Flujo de caja -->
+      <!-- ✅ DIAPOSITIVA: FLUJO DE CAJA -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="slide-title">Flujo de Caja Proyectado (2025–2028)</h1>
+
+        <table class="objectives-table">
+            <tr><th>Año</th><th>Ingresos</th><th>Egresos</th><th>Flujo Neto</th></tr>
+            <tr><td>2025</td><td>0</td><td>6,400</td><td>-6,400</td></tr>
+            <tr><td>2026</td><td>5,500</td><td>400</td><td>+5,100</td></tr>
+            <tr><td>2027</td><td>15,500</td><td>300</td><td>+15,200</td></tr>
+            <tr><td>2028</td><td>30,500</td><td>100</td><td>+30,400</td></tr>
+        </table>
+    </div>
+</div>
+
+      <!-- SLIDE 28: Balance contable -->
+      <!-- ✅ DIAPOSITIVA: BALANCE CONTABLE -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="slide-title">Balance Contable Proyectado</h1>
+
+        <table class="objectives-table">
+            <tr><th>Concepto</th><th>Activo</th><th>Pasivo</th></tr>
+            <tr><td>Equipos tecnológicos</td><td>2,500</td><td>0</td></tr>
+            <tr><td>Software desarrollado</td><td>3,000</td><td>0</td></tr>
+            <tr><td>Mantenimiento y capacitación</td><td>900</td><td>0</td></tr>
+            <tr><td><strong>Totales</strong></td><td><strong>6,400</strong></td><td><strong>0</strong></td></tr>
+        </table>
+    </div>
+</div>
+
+
+      <!-- SLIDE 29: Indicadores financieros -->
+      <!-- ✅ DIAPOSITIVA: INDICADORES FINANCIEROS -->
+<div class="slide">
+    <div class="slide-content">
+        <h1 class="slide-title">Indicadores Financieros</h1>
+
+        <table class="objectives-table">
+            <tr><th>Indicador</th><th>Valor estimado</th><th>Interpretación</th></tr>
+            <tr><td>VAN</td><td>S/ 1,200</td><td>Positivo — rentable</td></tr>
+            <tr><td>TIR</td><td>14%</td><td>Superior al 10%</td></tr>
+            <tr><td>Periodo de recuperación</td><td>3 años</td><td>Recuperación razonable</td></tr>
+            <tr><td>Costo total</td><td>S/ 6,400</td><td>Inversión inicial prevista</td></tr>
+        </table>
+    </div>
+</div>
+
+      <!-- SLIDE 30: CAP IV index -->
+      <section class="slide" data-index="30">
+        <div>
+          <div class="title">Capítulo IV — Conclusiones y Recomendaciones</div>
+          <div class="subtitle">Cierre del proyecto</div>
+          <div class="list-vertical" style="margin-top:12px">
+            <div class="list-row"><div class="sticker">✅</div><div>Conclusiones principales</div></div>
+            <div class="list-row"><div class="sticker">💡</div><div>Recomendaciones clave</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 31: Conclusiones -->
+      <section class="slide" data-index="31">
+        <div>
+          <div class="title">Conclusiones</div>
+          <div class="list-vertical" style="margin-top:18px">
+            <div class="list-row"><div class="sticker">📌</div><div>El sistema optimiza registros y reduce errores.</div></div>
+            <div class="list-row"><div class="sticker">⚙️</div><div>Mejora la eficiencia administrativa y trazabilidad.</div></div>
+            <div class="list-row"><div class="sticker">💼</div><div>Análisis financiero indica viabilidad (VAN positivo, TIR 14%).</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 32: Recomendaciones -->
+      <section class="slide" data-index="32">
+        <div>
+          <div class="title">Recomendaciones</div>
+          <div class="list-vertical" style="margin-top:18px">
+            <div class="list-row"><div class="sticker">🧩</div><div>Implementación gradual por módulos.</div></div>
+            <div class="list-row"><div class="sticker">👨‍🏫</div><div>Capacitación continua del personal.</div></div>
+            <div class="list-row"><div class="sticker">🔧</div><div>Mantenimiento preventivo y actualizaciones.</div></div>
+            <div class="list-row"><div class="sticker">📊</div><div>Monitoreo constante de indicadores.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 45: AGRADECIMIENTO -->
+      <section class="slide" data-index="45">
+        <div class="cover">
+          <div class="cover-title">¡Gracias por su atención!</div>
+          <div class="cover-sub">Preguntas y comentarios</div>
+          <div class="grid" style="margin-top:18px">
+            <div class="card"><h3>Contacto</h3><p class="muted">Tenorio Bautista Denny David — correo@ejemplo.com</p></div>
+            <div class="card"><h3>Institución</h3><p class="muted">Escuela La Pontificia — Huamanga</p></div>
+          </div>
+        </div>
+      </section>
+
+    </div> <!-- end slides-area -->
+
+    <!-- Footer short navigation -->
+    <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:6px">
+      <button class="btn" onclick="firstSlide()">Inicio</button>
+      <button class="btn" onclick="lastSlide()">Final</button>
+    </div>
+
+  </div> <!-- end app -->
+
+<script>
+  // Slides logic
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let idx = 0;
+
+  function updateUI(){
+    slides.forEach((s,i)=> s.classList.toggle('active', i===idx));
+    const total = slides.length;
+    document.getElementById('counter').textContent = (idx+1) + ' / ' + total;
+    const progress = Math.round(((idx+1)/total) * 100);
+    document.getElementById('progress').style.width = progress + '%';
+    document.getElementById('btnPrev').disabled = idx===0;
+    document.getElementById('btnNext').disabled = idx===total-1;
+    // reset scroll of active slide for small screens
+    slides[idx].scrollTop = 0;
+  }
+
+  function changeSlide(direction){
+    idx = Math.min(Math.max(0, idx + direction), slides.length-1);
+    updateUI();
+  }
+  function firstSlide(){ idx = 0; updateUI(); }
+  function lastSlide(){ idx = slides.length - 1; updateUI(); }
+
+  // keyboard
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowRight') changeSlide(1);
+    if(e.key === 'ArrowLeft') changeSlide(-1);
+    if(e.key === 'Home') firstSlide();
+    if(e.key === 'End') lastSlide();
+  });
+
+  // touch swipe
+  let startX = null;
+  document.addEventListener('touchstart', (e)=> startX = e.touches[0].clientX);
+  document.addEventListener('touchend', (e)=>{
+    if(startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if(dx < -60) changeSlide(1);
+    if(dx > 60) changeSlide(-1);
+    startX = null;
+  });
+
+  // init
+  updateUI();
+</script>
+</body>
+</html>
